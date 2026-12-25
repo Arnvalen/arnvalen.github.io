@@ -5,7 +5,7 @@ d.className = 'grand'; d.setAttribute('aria-label', en ? 'Enlarged image' : 'Ima
 b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', en ? 'Close' : 'Fermer');
 d.append(b, i); document.body.append(d);
 d.addEventListener('click', () => d.close());
-for (const a of document.querySelectorAll('.gal figure a')) a.addEventListener('click', e => {
+for (const a of document.querySelectorAll('.gal figure a, .txt figure a')) a.addEventListener('click', e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || !d.showModal) return;
   const v = a.querySelector('img'); e.preventDefault();
   i.width = v.getAttribute('width'); i.height = v.getAttribute('height'); i.alt = v.alt; i.src = a.href;
