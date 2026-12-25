@@ -12,3 +12,5 @@ for (const a of document.querySelectorAll('.gal figure a')) a.addEventListener('
   i.className = i.width > i.height ? 'large' : ''; d.showModal();
   d.scrollLeft = (d.scrollWidth - d.clientWidth) / 2;  // sur téléphone, l'image dépasse et se fait glisser du doigt
 });
+// Vidéos en boucle : arrêtées si le système demande moins d'animations.
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) for (const v of document.querySelectorAll('.gal video')) { v.autoplay = false; v.pause(); }
